@@ -1,0 +1,5 @@
+const CACHE='prime-v1.0.0-2';
+const ASSETS=["./", "./index.html", "./style.css", "./app.js", "./core.js", "./storage.js", "./data.js", "./visual.js", "./celebration.js", "./manifest.webmanifest", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/logo.png", "./assets/logo-generic.png", "./assets/mountains.webp", "./assets/training.webp"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('prime-v')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return; e.respondWith(caches.open(CACHE).then(async c=>{let hit=await c.match(e.request);if(hit)return hit;try{return await fetch(e.request)}catch(err){if(e.request.mode==='navigate')return await c.match('./index.html');throw err}}))});
