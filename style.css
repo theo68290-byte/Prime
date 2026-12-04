@@ -21,3 +21,9 @@ header:after{content:'';position:absolute;left:15%;right:15%;bottom:0;height:1px
 .art-session-14{--session-art:url('assets/session-14.svg')}
 .art-training{--session-art:url('assets/training.webp')}
 @media(max-width:649px){.day-art{padding-left:12px;background:linear-gradient(90deg,#111315 0%,#111315e8 53%,#11131555),var(--session-art) right top/40% auto no-repeat,linear-gradient(120deg,#1d2621,#111315)}.day-art .btn{width:100%}.meal-slot .row.wrap .btn{flex:1;min-width:0}.week-cell b{font-size:14px}}
+
+/* Rank rows: constrain standalone SVGs and preserve readable labels on iOS. */
+.rank-list-row>.avatar{flex:0 0 40px}
+.rank-list-row>svg{width:24px;height:24px;flex:0 0 24px;color:var(--muted);display:block}
+.rank-list-row>.grow{flex:1 1 0;min-width:0;overflow-wrap:normal;word-break:normal}
+.rank-list-row>.pill{flex-shrink:0}
