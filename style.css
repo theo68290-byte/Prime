@@ -27,3 +27,9 @@ header:after{content:'';position:absolute;left:15%;right:15%;bottom:0;height:1px
 .rank-list-row>svg{width:24px;height:24px;flex:0 0 24px;color:var(--muted);display:block}
 .rank-list-row>.grow{flex:1 1 0;min-width:0;overflow-wrap:normal;word-break:normal}
 .rank-list-row>.pill{flex-shrink:0}
+
+/* Profile form: labels above inputs, with consistent vertical spacing. */
+.profile-fields-grid{display:block;min-width:0}
+#onboard-form input:not([type=radio]):not([type=checkbox]){display:block;width:100%;margin-bottom:14px}
+.profile-fields-grid input{display:block;width:100%;margin-bottom:14px}
+body:has(#onboard-form) header:after{display:none}
