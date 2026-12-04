@@ -1,6 +1,6 @@
 import {groups,recipes,themes} from './data.js';
 import * as C from './core.js';
-export const APP_VERSION='1.1.0';
+export const APP_VERSION='1.1.1';
 export const mealSlots={breakfast:'Petit-déjeuner',morning:'Collation du matin',lunch:'Déjeuner',afternoon:'Collation de l’après-midi',dinner:'Dîner',evening:'Collation du soir',other:'Autre / non classé'};
 export const recipeCategories={breakfast:'Petits-déjeuners',shake:'Shakers & gainers',lunch:'Déjeuners',dinner:'Dîners',snack:'Collations'};
 export const slotForRecipe=r=>({breakfast:'breakfast',lunch:'lunch',dinner:'dinner',shake:'afternoon',snack:'afternoon'})[r?.category]||'other';
